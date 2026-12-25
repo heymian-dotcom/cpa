@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>登记</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.6 system-ui,sans-serif;margin:0;min-height:100dvh;display:grid;place-items:center}
+main{width:min(340px,86vw);padding:24px 0}
+[hidden]{display:none!important}
+h1{font-size:26px;margin:0 0 14px}
+p{margin:0 0 14px}
+label{display:block;margin:0 0 6px}
+input,button,textarea{font:inherit;width:100%;box-sizing:border-box;min-height:48px;border-radius:10px;border:2px solid;padding:0 14px;margin:0 0 14px}
+textarea{font:13px/1.5 ui-monospace,monospace;padding:10px 14px;resize:vertical;overflow-wrap:anywhere}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 8px}
+.ck input{width:22px;min-height:22px;height:22px;margin:0;flex:none}
+button{background:CanvasText;color:Canvas;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #2f6fdb;outline-offset:2px}
+#m{min-height:1.6em}
+</style>
+</head>
+<body>
+<main>
+<h1>登记这台设备</h1>
+<form id="f">
+<p>先想一个密码，再用 Face ID 或指纹建立 passkey。以后两样都对才能打开。请自己想一个记得住的密码，并先记在安全的地方；没有人能帮你找回，忘记了就在这里重新登记。</p>
+<label for="u">帐号</label><input id="u" type="text" name="username" autocomplete="username" value="CPA" readonly><label for="p">密码（至少 8 个字符）</label><input id="p" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<label for="p2">再输入一次</label><input id="p2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<label class="ck"><input id="s" type="checkbox"> 显示密码</label>
+<button id="b">建立 passkey</button>
+</form>
+<div id="done" hidden>
+<p>完成了。复制这段登记码，贴给 Claude。它不是秘密，里面没有你的密码。</p>
+<label for="code">登记码</label><textarea id="code" rows="6" readonly></textarea>
+<button type="button" id="copy">复制登记码</button>
+<button type="button" id="anew" hidden>重新登记</button>
+</div>
+<p id="m" role="status"></p>
+<p><a href="./">已经登记过？去登录</a></p>
+</main>
+<script src="lock.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>
